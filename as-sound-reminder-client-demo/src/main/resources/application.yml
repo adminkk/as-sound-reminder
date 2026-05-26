@@ -1,0 +1,33 @@
+mqtt:
+  # MQTT Broker 连接地址
+  broker-url: tcp://mqtt.example.com:1883
+  # 客户端ID，建议包含设备标识以确保唯一性
+  client-id: server-${random.value}
+  # MQTT 认证用户名
+  username: ""
+  # MQTT 认证密码
+  password: ""
+  # 向设备发送命令的主题模板，{imei} 会被替换为实际设备 IMEI
+  publish-topic: /as/sub/client-{imei}
+  # 订阅设备应答/事件的主题模板
+  subscribe-topic: /as/pub/#
+  # 默认 QoS 等级 (0/1/2)
+  default-qos: 1
+  # 心跳间隔（秒）
+  keep-alive: 30
+  # 是否清除会话
+  clean-session: true
+  # 断线重连延迟（毫秒）
+  reconnect-delay-ms: 5000
+  # 命令应答超时（毫秒）
+  command-timeout-ms: 10000
+  # 默认设备 IMEI
+  device-imei: A8467446552C
+
+spring:
+  application:
+    name: as-sound-reminder
+
+logging:
+  level:
+    com.as.soundreminder: DEBUG
